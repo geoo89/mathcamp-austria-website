@@ -1,0 +1,16 @@
+{{- /* Row of logos from data/partners.yaml. Params: title, group (only entries with this group) */ -}}
+{{- $p := .block.Params -}}
+{{- $list := hugo.Data.partners -}}
+{{- with $p.group }}{{ $list = where $list "group" . }}{{ end -}}
+{{ partial "blocks/_open.html" (dict "block" .block "tpl" "logos") }}
+  <div class="container text-center">
+    {{ partial "section-head.html" (dict "title" .block.Title "divider" false) }}
+    {{- with .content }}<div class="prose">{{ . }}</div>{{ end }}
+    <ul class="logos">
+      {{- range $list }}
+      {{- $img := partial "img.html" (dict "src" (printf "images/partners/%s" .logo) "widths" (slice 200 400) "sizes" "200px" "alt" .name) }}
+      <li class="logos__item">{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $img }}</a>{{ else }}{{ $img }}{{ end }}</li>
+      {{- end }}
+    </ul>
+  </div>
+</section>

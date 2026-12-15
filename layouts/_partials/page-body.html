@@ -1,0 +1,11 @@
+{{- /* A page is either a list of blocks (front matter "blocks:") or plain text. */ -}}
+{{- with .Params.blocks -}}
+  {{- range . }}{{ partial "block.html" (dict "name" . "page" $) }}{{ end -}}
+{{- else -}}
+  <section class="block block--page">
+    <div class="container container--page">
+      <h1 class="page-title">{{ .Title }}</h1>
+      <div class="prose">{{ .Content }}</div>
+    </div>
+  </section>
+{{- end -}}

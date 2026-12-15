@@ -1,0 +1,5 @@
+{{- /* Prints a camp fact from data/camp.yaml. Usage: {{< camp dates >}}, {{< camp start "Monday, 2 January" >}} */ -}}
+{{- $camp := hugo.Data.camp -}}
+{{- $key := .Get 0 -}}
+{{- $fmt := .Get 1 | default $camp.date_format -}}
+{{- partial "camp-value.html" (dict "key" $key "format" $fmt) -}}

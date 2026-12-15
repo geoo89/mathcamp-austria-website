@@ -1,0 +1,18 @@
+{{- /* Click-to-load YouTube video. Args: url (YouTube URL or ID), poster (optional image
+   path under assets/ — otherwise the largest thumbnail YouTube offers is used). */ -}}
+{{- $id := .url -}}
+{{- with findRESubmatch `(?:youtu\.be/|v=|embed/|shorts/)([\w-]{11})` .url 1 }}{{ $id = index (index . 0) 1 }}{{ end -}}
+{{- $poster := "" -}}
+{{- with .poster }}{{ $poster = resources.Get . }}{{ end -}}
+{{- /* Largest thumbnail YouTube has for this video (fetched once, at build time) */ -}}
+{{- range slice "maxresdefault" "sddefault" "hqdefault" -}}
+  {{- if not $poster -}}
+    {{- with try (resources.GetRemote (printf "https://i.ytimg.com/vi/%s/%s.jpg" $id .)) -}}
+      {{- with .Value }}{{ $poster = . }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- partial "consent-embed.html" (dict
+    "src" (printf "https://www.youtube-nocookie.com/embed/%s?autoplay=1&rel=0" $id)
+    "provider" "YouTube" "title" "Video" "label" "Play video" "poster" $poster
+    "link" (printf "https://www.youtube.com/watch?v=%s" $id)) -}}

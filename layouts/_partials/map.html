@@ -1,0 +1,6 @@
+{{- /* Click-to-load Google map. Arg: search query (e.g. venue name). */ -}}
+{{- $q := . | urlquery -}}
+{{- partial "consent-embed.html" (dict
+    "src" (printf "https://maps.google.com/maps?q=%s&t=m&z=15&output=embed&iwloc=near" $q)
+    "provider" "Google Maps" "title" "Map" "label" "Show map" "ratio" "4/3"
+    "link" (printf "https://www.google.com/maps/search/?api=1&query=%s" $q)) -}}

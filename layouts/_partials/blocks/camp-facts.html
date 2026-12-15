@@ -1,0 +1,21 @@
+{{- /* Fact card for a camp: dates, place, students, ages, fee, team size.
+   Uses the page's "camp:" front matter (past camps) or data/camp.yaml (current camp).
+   Facts that are not filled in are simply left out. Params: title, background */ -}}
+{{- $facts := .page.Params.camp -}}
+{{- $team := .page.Params.team -}}
+{{- $rows := partial "camp-facts-rows.html" (dict "facts" $facts "team" $team) -}}
+{{- if $rows -}}
+{{ partial "blocks/_open.html" (dict "block" .block "tpl" "camp-facts") }}
+  <div class="container container--page">
+    {{ partial "section-head.html" (dict "title" .block.Title "divider" false) }}
+    <dl class="facts">
+      {{- range $rows }}
+      <div class="facts__item facts__item--{{ .label | urlize | lower }}">
+        <dt>{{ .label }}</dt>
+        <dd>{{ .value }}</dd>
+      </div>
+      {{- end }}
+    </dl>
+  </div>
+</section>
+{{- end -}}

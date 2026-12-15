@@ -1,0 +1,11 @@
+{{- /* Columns with a coloured edge. Params: items: [{title, text}], background */ -}}
+{{ partial "blocks/_open.html" (dict "block" .block "tpl" "features") }}
+  <div class="container features">
+    {{- range .block.Params.items }}
+    <div class="feature">
+      <h3>{{ .title }}</h3>
+      <p>{{ .text | $.page.RenderString }}</p>
+    </div>
+    {{- end }}
+  </div>
+</section>

@@ -1,0 +1,11 @@
+# Build output (regenerate with `hugo`)
+/public/
+.hugo_build.lock
+# Keep resources/_gen (cached thumbnails) committed: it makes builds fast.
+
+# Local working files, not part of the website
+/Brand identity v4.pdf
+/prompt.md
+/pictures/
+/2026_photos/
+/.claude/

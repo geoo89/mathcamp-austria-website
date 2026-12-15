@@ -1,0 +1,21 @@
+# Partner / sponsor logos, shown in this order.
+#   logo:  file in assets/images/partners/
+#   url:   optional link
+#   group: optional (e.g. partner, sponsor) — a logos block can show just one group
+#          (front matter "group: sponsor"). Names are used as alt text.
+
+- name: ISTA – Institute of Science and Technology Austria
+  logo: ista.jpeg
+  group: partner
+- name: TGW Future Wings
+  logo: tgw.png
+  group: partner
+- name: Vienna Business Agency
+  logo: vba.jpg
+  group: partner
+- name: Future Wings Challenge
+  logo: fwc.png
+  group: partner
+- name: Wincent
+  logo: wincent.png
+  group: partner

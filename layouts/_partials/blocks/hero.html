@@ -1,0 +1,23 @@
+{{- /* Hero with title, text, status-aware call-to-action and a row of framed photos.
+   Params: title, photos (list of paths under assets/), background */ -}}
+{{- $p := .block.Params -}}
+{{ partial "blocks/_open.html" (dict "block" .block "tpl" "hero") }}
+  <div class="hero__top">
+    <div class="container text-center">
+      <h1 class="hero__title">{{ .block.Title }}</h1>
+      <div class="prose">{{ .content }}</div>
+      {{ partial "cta-notice.html" .page }}
+      {{ partial "cta-button.html" . }}
+    </div>
+  </div>
+  {{- with $p.photos }}
+  <div class="hero__photos">
+    {{- range $i, $src := . }}
+    {{- $r := resources.Get $src }}
+    <div class="hero__photo hero__photo--{{ add $i 1 }}{{ if gt $r.Width $r.Height }} is-landscape{{ end }}">
+      {{ partial "img.html" (dict "res" $r "widths" (slice 300 600) "sizes" "(max-width: 767px) 45vw, 280px" "alt" "" "eager" (lt $i 2)) }}
+    </div>
+    {{- end }}
+  </div>
+  {{- end }}
+</section>

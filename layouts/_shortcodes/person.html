@@ -1,0 +1,7 @@
+{{- /* One team member card: {{< person josef >}} (id from data/team.yaml) */ -}}
+{{- $id := .Get 0 -}}
+{{- with where hugo.Data.team.members "id" $id | first 1 -}}
+  <div class="team-grid team-grid--single">{{ partial "person-card.html" (dict "p" (index . 0) "page" $.Page) }}</div>
+{{- else -}}
+  {{- errorf "person: no team member with id %q in data/team.yaml" $id -}}
+{{- end -}}

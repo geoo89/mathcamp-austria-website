@@ -1,0 +1,4 @@
+---
+template: cta
+background: mist
+---

@@ -1,0 +1,30 @@
+{{- /* Returns one camp fact as text.
+   Args: key, format (Go date layout),
+         facts (optional: a past camp's "camp:" front matter; default data/camp.yaml) */ -}}
+{{- $c := .facts | default hugo.Data.camp -}}
+{{- $key := .key -}}
+{{- $fmt := .format | default hugo.Data.camp.date_format -}}
+{{- $apps := $c.applications | default dict -}}
+{{- $dates := dict "start" $c.start "end" $c.end "deadline" $apps.deadline "opened" $apps.opened -}}
+{{- if eq $key "dates" -}}
+  {{- if and $c.start $c.end -}}
+    {{- $s := time.AsTime $c.start -}}{{- $e := time.AsTime $c.end -}}
+    {{- if and (eq $s.Year $e.Year) (eq $s.Month $e.Month) -}}
+      {{- $s.Day }}–{{ $e | time.Format $fmt -}}
+    {{- else if eq $s.Year $e.Year -}}
+      {{- $s | time.Format (replace (replace $fmt " 2006" "") ", 2006" "") }} – {{ $e | time.Format $fmt -}}
+    {{- else -}}
+      {{- $s | time.Format $fmt }} – {{ $e | time.Format $fmt -}}
+    {{- end -}}
+  {{- else if $c.start -}}
+    {{- time.AsTime $c.start | time.Format $fmt -}}
+  {{- end -}}
+{{- else if isset $dates $key -}}
+  {{- with index $dates $key }}{{ time.AsTime . | time.Format $fmt }}{{ end -}}
+{{- else if eq $key "email" -}}
+  <a href="mailto:{{ $c.email }}">{{ $c.email }}</a>
+{{- else if isset $c $key -}}
+  {{- index $c $key -}}
+{{- else if not .facts -}}
+  {{- errorf "camp: unknown key %q — see data/camp.yaml" $key -}}
+{{- end -}}

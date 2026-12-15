@@ -1,0 +1,23 @@
+{{- /* Responsive, resized image (WebP thumbnails generated at build time).
+   Args: res (image resource) | src (path under assets/), widths (list, default 400 800 1200),
+         quality (optional, 1–100: overrides the automatic value below),
+         sizes (how wide the image is shown — the browser uses this to pick a file, so it
+                must not be smaller than the real display width), alt, class, eager (bool)
+   Quality goes up with size: small thumbnails hide compression well, big images don't. */ -}}
+{{- $res := .res -}}
+{{- if and (not $res) .src }}{{ $res = resources.Get .src }}{{ end -}}
+{{- if not $res }}{{ errorf "img: image not found: %v" .src }}{{ end -}}
+{{- $quality := .quality -}}
+{{- $widths := .widths | default (slice 400 800 1200) -}}
+{{- $set := slice -}}
+{{- $last := "" -}}
+{{- range $widths -}}
+  {{- $w := . -}}
+  {{- if gt $w $res.Width }}{{ $w = $res.Width }}{{ end -}}
+  {{- $q := $quality | default (cond (le $w 400) 72 (cond (le $w 1000) 80 86)) -}}
+  {{- $img := $res.Resize (printf "%dx webp q%d" $w $q) -}}
+  {{- $set = $set | append (printf "%s %dw" $img.RelPermalink $img.Width) -}}
+  {{- $last = $img -}}
+{{- end -}}
+<img src="{{ $last.RelPermalink }}" srcset="{{ delimit (uniq $set) ", " }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }}{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}>
+{{- /* */ -}}

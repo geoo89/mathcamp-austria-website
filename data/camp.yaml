@@ -1,0 +1,60 @@
+# =====================================================================
+#  CAMP FACTS — the one place to change dates, prices, links & status.
+#
+#  Use these anywhere in Markdown/YAML text with the `camp` shortcode:
+#     {{< camp dates >}}        -> 21–25 March 2027
+#     {{< camp deadline >}}     -> 15 December 2026
+#     {{< camp start "Monday, 2 January" >}}  -> Sunday, 21 March  (custom format*)
+#     {{< camp fee >}}  {{< camp ages >}}  {{< camp venue >}}  {{< camp email >}} ...
+#  Any key below works, e.g. {{< camp year >}}, {{< camp team_size >}}.
+#
+#  * Date formats are written as the example date "Monday, 2 January 2006".
+# =====================================================================
+
+year: 2027
+season: spring             # used as "Math {{< camp season >}} camp"
+
+# Dates: YYYY-MM-DD
+start: 2027-03-21
+end: 2027-03-25
+
+venue: Seminarzentrum Raach
+place: Raach am Hochgebirge, Austria
+# Map shown in "Essential details" (only loaded after a click — see README).
+map_query: Seminarzentrum Raach
+
+fee: "€430"
+ages: "14-19"
+team_size: "6-8"
+email: mathcamp@growtrails.com
+# Social media (shown in the footer). Plain links only — nothing is loaded from Instagram.
+instagram: https://www.instagram.com/mathcampaustria/
+
+applications:
+  opened: 2026-11-16
+  deadline: 2026-12-15
+
+# ---------------------------------------------------------------------
+#  APPLICATION STATUS — switches the call-to-action everywhere
+#  (header button, hero, "Apply now" strip, and any {{< when ... >}} text).
+#
+#    open      -> applications open: "Apply now" + deadline
+#    interest  -> applications closed: "Notify me" (interest form)
+# ---------------------------------------------------------------------
+status: open
+
+cta:
+  open:
+    button: Apply now
+    url: https://docs.google.com/forms/d/e/1FAIpQLSdeVPWqj-3-gowQk0nAvuzLAQHHvrlAIm6M3S9lk9-bvg2CZw/viewform
+    notice: "Applications are now open. Deadline is {{< camp deadline >}}."
+  interest:
+    button: Keep me posted
+    url: https://forms.gle/REPLACE-WITH-INTEREST-FORM
+    notice: "Applications are currently closed. Leave us your email and we'll let you know when the next camp is announced."
+
+# Camp video (YouTube ID or URL). Loaded only after a click.
+video: https://youtu.be/1LzlR_jrUaA
+
+# Date display formats (Go layout, written as Monday, 2 January 2006).
+date_format: "2 January 2006"

@@ -1,0 +1,6 @@
+{{- /* Show text only for some application statuses (see data/camp.yaml → status).
+       {{< when open >}}Spaces are limited—apply now!{{< /when >}}
+       {{< when "interest" >}}...{{< /when >}}   (several: {{< when open interest >}}) */ -}}
+{{- if in .Params hugo.Data.camp.status -}}
+  {{- .Inner | .Page.RenderString -}}
+{{- end -}}

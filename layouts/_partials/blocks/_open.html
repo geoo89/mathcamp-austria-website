@@ -1,0 +1,3 @@
+{{- /* Opening <section> shared by all blocks. Arg: block page, tpl name */ -}}
+{{- $p := .block.Params -}}
+<section class="block block--{{ .tpl }}{{ with $p.background }} bg-{{ . }}{{ end }}{{ with $p.class }} {{ . }}{{ end }}"{{ with $p.anchor | default .block.File.ContentBaseName }} id="{{ . | anchorize }}"{{ end }}>

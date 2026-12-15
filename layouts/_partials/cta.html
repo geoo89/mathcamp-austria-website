@@ -1,0 +1,5 @@
+{{- /* Current call-to-action settings for data/camp.yaml → status */ -}}
+{{- $c := hugo.Data.camp -}}
+{{- $cta := index $c.cta $c.status -}}
+{{- if not $cta }}{{ errorf "camp.yaml: status %q has no entry under cta:" $c.status }}{{ end -}}
+{{- return $cta -}}

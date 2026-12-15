@@ -1,0 +1,15 @@
+{{- /* Plain text block. Params: title, background, width (narrow|wide), align (center), divider (false) */ -}}
+{{- $p := .block.Params -}}
+{{ partial "blocks/_open.html" (dict "block" .block "tpl" "text") }}
+  <div class="container{{ if eq .block .page }} container--page{{ end }}{{ with $p.width }} container--{{ . }}{{ end }}{{ with $p.align }} text-{{ . }}{{ end }}">
+    {{- if eq .block .page }}<h1 class="page-title">{{ .page.Title }}</h1>
+      {{- /* Title picture: the page's "cover" photo (past camps) */}}
+      {{- with .page.Params.cover }}{{ with $.page.Resources.Get . }}
+      <figure class="title-picture">
+        {{ partial "img.html" (dict "res" . "widths" (slice 600 1100 1600 2200) "sizes" "(max-width: 1140px) 100vw, 1100px" "alt" $.page.Title "eager" true) }}
+      </figure>
+      {{- else }}{{ errorf "cover %q not found next to %s" . $.page.File.Path }}{{ end }}{{ end }}
+    {{- else }}{{ partial "section-head.html" (dict "title" .block.Title "divider" $p.divider) }}{{ end }}
+    <div class="prose">{{ .content }}</div>
+  </div>
+</section>

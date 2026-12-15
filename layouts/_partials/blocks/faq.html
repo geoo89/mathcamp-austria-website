@@ -1,0 +1,15 @@
+{{- /* Accordion of questions from data/faq.yaml (no JavaScript needed). Params: title, background */ -}}
+{{ partial "blocks/_open.html" (dict "block" .block "tpl" "faq") }}
+  <div class="container container--faq">
+    {{- with .block.Title }}<h2 class="faq-title">{{ . }}</h2>{{ end }}
+    {{- with .content }}<div class="prose">{{ . }}</div>{{ end }}
+    <div class="faq">
+      {{- range hugo.Data.faq }}
+      <details class="faq__item">
+        <summary>{{ .q | $.page.RenderString }}</summary>
+        <div class="faq__answer prose">{{ .a | $.page.RenderString }}</div>
+      </details>
+      {{- end }}
+    </div>
+  </div>
+</section>

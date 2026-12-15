@@ -1,0 +1,26 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__contact">
+      <div class="site-footer__label">Contact:</div>
+      <p>{{ partial "camp-value.html" (dict "key" "email") }}</p>
+      {{- with hugo.Data.camp.instagram }}
+      {{- /* A plain link with a self-drawn icon: no Instagram scripts, images or fonts are loaded. */}}
+      <p class="site-footer__social">
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          @{{ strings.TrimSuffix "/" . | path.Base }}
+        </a>
+      </p>
+      {{- end }}
+      <ul>
+        {{- range site.Menus.footer }}
+        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <p>© {{ now.Year }} {{ site.Params.copyright }}</p>
+  </div>
+  <a class="to-top" href="#" aria-label="Back to top"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 7l-7 7 1.4 1.4L12 9.8l5.6 5.6L19 14z"/></svg></a>
+</footer>

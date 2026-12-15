@@ -1,0 +1,68 @@
+# Site-wide settings. Camp facts (dates, fees, links, application status)
+# live in data/camp.yaml — not here.
+
+baseURL = "https://math.growtrails.com/"
+locale = "en"
+title = "Math Camp Austria"
+enableRobotsTXT = true
+# We don't need tag/category pages or RSS feeds.
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  tagline = "Have fun with mathematics"
+  description = "A math camp in Austria for high school students: math talks, riddles, games and like-minded peers."
+  copyright = "Math Camp Austria by Grow Trails"
+
+# Top navigation. "weight" sets the order. Add a page here to show it in the menu.
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "Past camps"
+    pageRef = "/archive"
+    weight = 30
+
+  # Footer links (under "Contact").
+  [[menus.footer]]
+    name = "Impressum"
+    pageRef = "/impressum"
+    weight = 10
+  [[menus.footer]]
+    name = "Privacy Policy"
+    pageRef = "/privacy-policy"
+    weight = 20
+
+# Thumbnails / resized images: quality and filter used everywhere.
+[imaging]
+  [imaging.webp]
+    quality = 78
+  [imaging.jpeg]
+    quality = 80
+  resampleFilter = "Lanczos"
+  anchor = "Smart"
+  [imaging.exif]
+    disableDate = true
+    disableLatLong = true
+
+[markup.goldmark.renderer]
+  # Allow plain HTML inside Markdown (e.g. <br>) for the odd special case.
+  unsafe = true
+
+[markup.goldmark.parser.attribute]
+  block = true
+
+# Hugo's built-in embeds must not phone home either.
+[privacy]
+  [privacy.youtube]
+    privacyEnhanced = true
+  [privacy.vimeo]
+    enableDNT = true
+  [privacy.x]
+    enableDNT = true
+
+[module.hugoVersion]
+  # Needs Hugo "extended" (for WebP thumbnails), this version or newer.
+  min = "0.146.0"
+  extended = true

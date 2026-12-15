@@ -1,0 +1,16 @@
+{{- /* One team member. Args: p (entry from data/team.yaml), page */ -}}
+{{- $shape := .p.photo_shape | default hugo.Data.team.photo_shape -}}
+{{- $style := slice -}}
+{{- with $shape }}{{ $style = $style | append (printf "--photo-shape: %s" .) }}{{ end -}}
+{{- with hugo.Data.team.card_radius }}{{ $style = $style | append (printf "--card-radius: %s" .) }}{{ end -}}
+<article class="person" id="team-{{ .p.id }}"{{ with $style }} style="{{ delimit . "; " | safeCSS }}"{{ end }}>
+  <div class="person__photo">
+    {{- with .p.photo }}
+    {{ partial "img.html" (dict "src" (printf "images/team/%s" .) "widths" (slice 140 280 500) "sizes" "(max-width: 767px) 85px, (max-width: 1024px) 31vw, 140px" "alt" $.p.name "quality" 92) }}
+    {{- end }}
+  </div>
+  <div class="person__text">
+    <h3 class="person__name">{{ .p.name }}</h3>
+    <div class="person__bio">{{ .page.RenderString .p.bio }}</div>
+  </div>
+</article>

@@ -1,0 +1,175 @@
+# Team settings and members.
+
+# Shape of the photos: the corner radii in CSS order
+#   top-left  top-right  bottom-right  bottom-left
+# "70% 50% 60% 40%" = the current blob shape, "50%" = circle, "12px" = rounded square.
+photo_shape: 70% 50% 60% 40%
+
+# Rounded corners of the white card around each person.
+card_radius: 20px
+
+# Members, shown in this order.
+#   id:          short name, used to show one person elsewhere: {{< person josef >}}
+#   photo:       file in assets/images/team/ (any size; thumbnails are made automatically)
+#   photo_shape: optional, overrides the shape above for this one person
+#   bio:         Markdown. Leave an empty line between paragraphs.
+#   hidden:      true  -> keep the entry but don't show it in the team list
+members:
+  - id: josef
+    name: Josef Tkadlec
+    photo: josef.jpeg
+    bio: |
+      While in high school, Josef participated in 20+ math camps and since then he helped run 10+ more camps in Czechia (PraSe), USA (AwesomeMath) and Poland (MBL).
+
+      He did his PhD at IST Austria and after a postodctoral position at Harvard he became an assistant professor at Charles University in Prague.
+      He loves puzzles, team sports, and hiking. His friends call him Pepa (almost like the pig).
+
+  - id: zuzka
+    name: Zuzka Masárová
+    photo: zuzka.png
+    bio: |
+      Zuzka studied Maths and Education with maths at University of Cambridge, followed by degrees in pure math and in cryptography at McMaster and University of Waterloo, Canada, to finally do her PhD at IST Austria.
+
+      Among others, she is a visiting lecturer at AIMS Ghana, she held a VISTA fellowship in science education and helped organize 10+ camps in Slovakia, Germany, Kenya and Ethiopia.
+      When she doesn't do math, she dances.
+
+  - id: moritz
+    name: Moritz Hiebler
+    photo: moritz.jpg
+    photo_shape: 80% 40% 70%
+    bio: |
+      Moritz is a master's student at University of Vienna and regularly involved in the Austrian Maths Olympiad.
+
+      In Summer 2025, he got involved in the maths camp, made friends with the organizers and is now happy to contribute and help bringing the Math camp experience to Austria.
+
+      Beside of Maths, he is interested in a bunch of things, enjoying various kinds of arts, playing games, travelling, being in nature, and connecting with other people 🙂
+
+  - id: teresa
+    name: Teresa Heiss
+    photo: teresa.jpeg
+    bio: |
+      Teresa grew up in Vienna, always excited about logical thinking, puzzles, and in general analysing problems and finding solutions. If a camp like this had existed in Austria back then, she would have loved to participate as a high school student.
+
+      After having studied mathematics at TU Wien, she is now finishing her PhD at IST Austria. In this international environment she met many amazing friends who told her about the fun math camps they attended during high school in Czechia, Slovakia, and so on. She realized that we need something like this in Austria, so she is very happy to join her friends in organizing this.
+
+      Apart from mathematics and computer science, Teresa also loves dancing and crocheting. In 2025 she will move to Australia for an exciting research fellowship.
+
+  - id: ondra
+    name: Ondřej Draganov
+    photo: ondra.jpg
+    bio: |
+      Ondra is a PhD student in mathematics at ISTA, where he moved after finishing Charles University in Prague. He is also interested in programming and applications of mathematics, in particular in biology, and fascinated by space exploration technology and astronomy.
+
+      In Prague he co-organised mathematical competition (MaSo). When time allows, he enjoys to relax playing board games with friends. In his natural habitat, you can often spot him with a cup of tea that always makes his day.
+
+  - id: ksusha
+    name: Ksusha Petukhova
+    photo: ksusha.jpeg
+    photo_shape: 53% 70% 73% 54%
+    bio: |
+      Ksusha is a PhD student in biophysics at ISTA, after studying physics at the University of Vienna.
+
+      She took part in physics camps as a student and later went on to organize them. Besides physics and mathematics, she loves logic games and fantasy books.
+
+  - id: paul
+    name: Paul Hametner
+    photo: paul.jpg
+    photo_shape: 56% 28% 38% 39%
+    bio: |
+      Paul studied Mathematics at JKU in Linz and currently does his PhD at ISTA. Paul likes snakes.
+
+  - id: alex
+    name: Alex Grebennikov
+    photo: alex.jpeg
+    photo_shape: 64% 56% 73% 54%
+    bio: |
+      Alex is a math PhD student at IST Austria, studying randomness in discrete structures. Previously, he studied at IMPA in the jungles of Rio de Janeiro.
+
+      He was a coordinator at the IMO and helped organize several math events in Austria. In his free time, he enjoys cycling and playing board games.
+
+  - id: daniel
+    name: Daniel Holmes
+    photo: daniel.jpeg
+    bio: |
+      Daniel studied Mathematics at the University of Cambridge in the UK and is currently a PhD student at the Institute of Science and Technology Austria (ISTA) working in geometry and topology.
+
+      As a high school student, he found his inspiration for mathematics at the Austrian Math Olympiad in Raach am Hochgebirge, to which he is now a regular contributor.
+      In his free time, he enjoys hiking and music, and is a member of multiple choirs.
+
+  - id: simon
+    name: Simon Rella
+    photo: simon.jpg
+    bio: |
+      Simon attended high school in Kirchberg am Wechsel (Lower Austria), before studying Astronomy and Physics in Vienna. He is currently a PhD candidate at the Institute of Science and Technology Austria (ISTA) in Klosterneuburg.
+
+      Simon says, join the camp.
+
+  - id: lenka
+    name: Lenka Kopfová
+    photo: lenka.jpg
+    bio: |
+      Lenka is a PhD student in combinatorics at ISTA. Before that she studied informatics at Charles University in Prague.
+
+      She used to organize Czech math camps (PraSe) and competitions (Náboj, Math Olympiad).
+
+      She enjoys playing ultimate frisbee, hiking, and board games.
+
+  - id: morteza
+    name: Morteza Saghafian
+    photo: morteza.jpg
+    bio: |
+      Morteza got his PhD in computer science at Sharif University of Technology in Iran and is now a postdoctoral researcher at the Institute of Science and Technology Austria (ISTA).
+
+      During his high school years, he got gold medal at the International Mathematical Olympiad (IMO) and since then he has organized more than 10 camps and math competitions in Iran and other countries. He also helps train the Austrian Math Olympiad team.
+
+      He enjoys sports, puzzles, board games and hiking.
+
+  - id: jakub-s
+    name: Jakub Svoboda
+    photo: jakub-s.jpg
+    bio: |
+      Jakub studied at Charles University in Prague and now he is a PhD student at ISTA. He likes to play games in his PhD and during his free time.
+      Except for playing games, in his free time, he reads and moves his body.
+
+  - id: pasha
+    name: Pasha Arkhipov
+    photo: pasha.jpg
+    bio: |
+      Pasha is a PhD student at ISTA doing Computer Science.
+
+      During his high school years, he participated in some olympiads in astronomy and physics. Later, he helped to organize physics summer training camps.
+
+      Pasha enjoys playing ultimate frisbee and chess.
+
+  - id: georg
+    name: Georg Osang
+    photo: georg.jpg
+    photo_shape: 40% 40% 60% 50%
+    bio: |
+      Georg has co-organized maths camps for over a decade in Ethiopia, Kenya, Tanzania, Ghana and the UK and enjoys puzzles, climbing and adventuring in nature.
+
+      He is a graduate of IST Austria and now supports maths education projects in Africa and beyond as part of his work.
+
+  - id: maiia
+    name: Maiia Dychuk
+    photo: maiia.jpeg
+    photo_shape: 61% 65% 46% 47%
+    bio: |
+      Maiia is from Ukraine and studies Physics at the Faculty of Physics at Karazin University. She represented Ukraine at the International Young Physicists’ Tournament (IYPT) twice and will now participate in the International Physicists’ Tournament (IPT). She is a Formula 1 fan and hopes to study automotive engineering in the future. She also enjoys organizing educational activities for teenagers.
+
+  - id: jakub-b
+    name: Jakub Bajzík
+    photo: jakub-b.jpeg
+    photo_shape: 50% 65% 60% 63%
+    bio: |
+      Jakub is a postdoctoral researcher at ISTA with a broad passion for science communication and education. His research lies at the intersection of computer science, biology, and mathematics, where he analyses molecular data and complex diseases. To recharge, he heads outdoors for sports and unwinds by playing the guitar.
+
+  # Former team members: hidden from the main team list, shown on past-camp pages.
+  - id: bernd
+    name: Bernd Prach
+    photo: bernd.jpg
+    hidden: true
+    bio: |
+      Bernd attended various maths camps during high school, some of them also in Raach at the very same Seminarzentrum.
+
+      He studied maths at the University of Cambridge, and is now doing a PhD in machine learning.

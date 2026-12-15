@@ -1,0 +1,13 @@
+{{- /* The facts shown on a camp's card, as a list of {label, value}; empty ones skipped.
+   Args: facts (a past camp's "camp:" front matter, or nil for data/camp.yaml), team (list of ids) */ -}}
+{{- $f := .facts -}}
+{{- $c := $f | default hugo.Data.camp -}}
+{{- $v := dict "facts" $f -}}
+{{- $rows := slice -}}
+{{- with partial "camp-value.html" (merge $v (dict "key" "dates")) }}{{ $rows = $rows | append (dict "label" "Dates" "value" .) }}{{ end -}}
+{{- with delimit (complement (slice "" nil) (slice $c.venue $c.place)) ", " }}{{ $rows = $rows | append (dict "label" "Location" "value" .) }}{{ end -}}
+{{- with $c.students }}{{ $rows = $rows | append (dict "label" "Students" "value" .) }}{{ end -}}
+{{- with $c.ages }}{{ $rows = $rows | append (dict "label" "Ages" "value" .) }}{{ end -}}
+{{- with $c.fee }}{{ $rows = $rows | append (dict "label" "Fee" "value" .) }}{{ end -}}
+{{- with .team }}{{ $rows = $rows | append (dict "label" "Team" "value" (printf "%d organizers" (len .))) }}{{ else }}{{ with $c.team_size }}{{ $rows = $rows | append (dict "label" "Team" "value" (printf "%s instructors" .)) }}{{ end }}{{ end -}}
+{{- return $rows -}}

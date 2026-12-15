@@ -1,0 +1,16 @@
+{{- /* Renders one block. Args: name (file name in content/blocks/, or "content"
+       for the page's own text), page (the page being built). */ -}}
+{{- $page := .page -}}
+{{- if eq .name "content" -}}
+  {{- partial "blocks/text.html" (dict "block" $page "page" $page "content" $page.Content) -}}
+{{- else -}}
+  {{- $b := site.GetPage (printf "/blocks/%s" .name) -}}
+  {{- if not $b }}{{ errorf "Block %q not found: expected content/blocks/%s.md (used on %s)" .name .name $page.File.Path }}{{ end -}}
+  {{- $show := true -}}
+  {{- with $b.Params.show_when }}{{ $show = in . hugo.Data.camp.status }}{{ end -}}
+  {{- if $show -}}
+    {{- $tpl := $b.Params.template | default "text" -}}
+    {{- $content := $b.Content -}}
+    {{- partial (printf "blocks/%s.html" $tpl) (dict "block" $b "page" $page "content" $content) -}}
+  {{- end -}}
+{{- end -}}

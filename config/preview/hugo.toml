@@ -1,0 +1,5 @@
+# Settings for the unlisted preview build (hugo --environment preview).
+# Merged on top of hugo.toml.
+[params]
+  # Ask search engines not to index or follow anything (robots meta tag + robots.txt).
+  noindex = true

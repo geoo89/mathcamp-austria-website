@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }} – {{ site.Params.tagline }}{{ else }}{{ .Title }} – {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
+  {{- partial "head-meta.html" . }}
+  {{- $css := slice (resources.Get "css/fonts.css") (resources.Get "css/palette.css") (resources.Get "css/main.css") | resources.Concat "css/site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{- with resources.Get "images/favicon.png" }}
+  <link rel="icon" href="{{ (.Resize "32x32 png").RelPermalink }}" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ (.Resize "180x180 png").RelPermalink }}">
+  {{- end }}
+</head>
+<body class="{{ if .IsHome }}is-home{{ end }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {{ partial "header.html" . }}
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  {{- $js := resources.Get "js/site.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" defer></script>
+</body>
+</html>

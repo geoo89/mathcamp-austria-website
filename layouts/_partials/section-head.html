@@ -1,0 +1,5 @@
+{{- /* Heading + optional divider line used by most blocks. Args: title, divider (false = no line), class */ -}}
+{{- with .title -}}
+<h2 class="block-title{{ with $.class }} {{ . }}{{ end }}">{{ . | markdownify }}</h2>
+{{- if ne $.divider false }}<hr class="divider">{{ end -}}
+{{- end -}}

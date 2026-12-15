@@ -1,0 +1,21 @@
+{{- /* Team cards from data/team.yaml. Params: title, background,
+   only: [josef, zuzka]   -> just these people (in this order)
+   from_page: true        -> the people listed under "team:" on the page (past camps)
+   (people with "hidden: true" in team.yaml are skipped unless listed in "only") */ -}}
+{{- $p := .block.Params -}}
+{{- $people := where hugo.Data.team.members "hidden" "!=" true -}}
+{{- $only := $p.only -}}
+{{- if $p.from_page }}{{ $only = .page.Params.team }}{{ end -}}
+{{- with $only -}}
+  {{- $people = slice -}}
+  {{- range . }}{{ $id := . }}{{ $people = $people | append (where hugo.Data.team.members "id" $id) }}{{ end -}}
+{{- end -}}
+{{ partial "blocks/_open.html" (dict "block" .block "tpl" "team") }}
+  <div class="container container--wide">
+    {{ partial "section-head.html" (dict "title" .block.Title "divider" $p.divider) }}
+    {{- with .content }}<div class="prose">{{ . }}</div>{{ end }}
+    <div class="team-grid">
+      {{- range $people }}{{ partial "person-card.html" (dict "p" . "page" $.page) }}{{ end }}
+    </div>
+  </div>
+</section>

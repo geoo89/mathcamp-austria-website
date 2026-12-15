@@ -1,0 +1,77 @@
+/* =====================================================================
+   PALETTE — every colour on the site is named here, and only here.
+
+   1. Brand colours  (from "Brand identity v4.pdf")
+   2. Site colours   (soft tints the current website uses that the brand
+                      sheet doesn't list; kept so the site looks the same)
+   3. Roles          (what each colour is used FOR; templates/CSS only
+                      ever use these role names)
+
+   To change the look, edit the ROLES (section 3), e.g. to switch the
+   soft site yellow to the stronger brand yellow:
+       --bg-sun: var(--yellow);
+   ===================================================================== */
+
+:root {
+  /* 1. Brand · main */
+  --pink:        #C94470;  /* main ground, wordmark, buttons. White on it: 4.6:1 */
+  --yellow:      #FECA0C;  /* dates, buttons, the sun */
+  --yellow-alt:  #F5D300;
+  --grey:        #7A7A7A;  /* lines, large labels — too light for small text */
+  --grey-dark:   #5D5D5D;  /* logo mountains */
+  --white:       #FFFFFF;
+  --black:       #000000;
+
+  /* 1. Brand · accents (max. two per design) */
+  --blue:        #72B0B6;
+  --light-blue:  #85C1C7;
+  --turquoise:   #53C0C3;
+  --green:       #80BD72;
+  --purple:      #56147B;
+  --plum:        #673E7D;
+
+  /* 1. Brand · working shades (for text, lines and small things) */
+  --deep-pink:   #9E2F57;  /* links. White on it 7.0:1, on white 7.0:1 */
+  --deep-teal:   #2E6B73;
+  --night-navy:  #1E2B45;
+  --charcoal:    #3A3A3A;
+  --ice-blue:    #E3F1F2;
+  --blush:       #FBE3EA;
+
+  /* 2. Site colours (current website, not in the brand sheet) */
+  --sun:         #EED251;  /* soft yellow: hero, essential details, FAQ */
+  --sun-pale:    #F8E48A;  /* paler yellow: hero photo band, cost box */
+  --mist:        #F2F2F2;  /* light grey bands */
+  --cloud:       #E8E8E8;  /* header and team background */
+  --line:        #DADADA;  /* thin dividers */
+
+  /* 3. Roles ---------------------------------------------------------- */
+  --text:            var(--black);
+  --link:            var(--deep-pink);
+  --link-hover:      var(--pink);
+  --accent:          var(--pink);        /* buttons, feature edge lines */
+  --on-accent:       var(--white);       /* text on buttons */
+  --header-bg:       var(--cloud);
+  --footer-line:     var(--line);
+  --card-bg:         var(--white);
+  --divider:         var(--grey);
+
+  /* Backgrounds selectable per block ("background: sun" in a block file) */
+  --bg-white:    var(--white);
+  --bg-sun:      var(--sun);
+  --bg-sun-pale: var(--sun-pale);
+  --bg-mist:     var(--mist);
+  --bg-cloud:    var(--cloud);
+  --bg-pink:     var(--pink);
+  --bg-blush:    var(--blush);
+  --bg-ice-blue: var(--ice-blue);
+  --bg-navy:     var(--night-navy);
+
+  /* Typography — current site fonts. Brand fonts would be:
+     --font-display: "Lilita One"; --font-body: "Montserrat"  (see README) */
+  --font-display: "Rubik", system-ui, sans-serif;      /* big titles, FAQ */
+  --font-heading: "Montserrat", system-ui, sans-serif; /* section headings, team */
+  --font-body:    "Roboto", system-ui, sans-serif;     /* running text */
+  --font-ui:      "Urbanist", system-ui, sans-serif;   /* buttons */
+  --font-small:   "Karla", system-ui, sans-serif;      /* footer */
+}

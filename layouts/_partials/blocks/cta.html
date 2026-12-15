@@ -1,0 +1,8 @@
+{{- /* Call-to-action strip: button + notice (both from data/camp.yaml). Params: background */ -}}
+{{ partial "blocks/_open.html" (dict "block" .block "tpl" "cta") }}
+  <div class="container text-center">
+    {{- with .content }}<div class="prose">{{ . }}</div>{{ end }}
+    {{ partial "cta-button.html" . }}
+    {{ partial "cta-notice.html" .page }}
+  </div>
+</section>

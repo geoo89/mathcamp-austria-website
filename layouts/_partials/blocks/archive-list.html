@@ -1,0 +1,24 @@
+{{- /* Cards linking to every page in a section (default: /archive), newest first. Params: section */ -}}
+{{- $sec := site.GetPage (.block.Params.section | default "/archive") -}}
+{{ partial "blocks/_open.html" (dict "block" .block "tpl" "archive-list") }}
+  <div class="container container--wide">
+    {{ partial "section-head.html" (dict "title" .block.Title) }}
+    {{- with .content }}<div class="prose">{{ . }}</div>{{ end }}
+    <div class="cards">
+      {{- range $sec.Pages.ByDate.Reverse }}
+      <a class="card" href="{{ .RelPermalink }}">
+        {{- $cover := .Resources.GetMatch (.Params.cover | default "photos/*") }}
+        {{- with $cover }}{{ partial "img.html" (dict "res" (.Fill "800x500 Smart") "widths" (slice 400 800) "sizes" "(max-width: 767px) 100vw, 360px" "alt" "") }}{{ end }}
+        <span class="card__title">{{ .Title }}</span>
+        {{- with .Params.camp }}
+        {{- $meta := slice }}
+        {{- with strings.TrimSpace (partial "camp-value.html" (dict "key" "dates" "facts" .)) }}{{ $meta = $meta | append . }}{{ end }}
+        {{- with .students }}{{ $meta = $meta | append (printf "%v students" .) }}{{ end }}
+        {{- with delimit $meta " · " }}<span class="card__meta">{{ . }}</span>{{ end }}
+        {{- end }}
+        {{- with .Description }}<span class="card__text">{{ . }}</span>{{ end }}
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>

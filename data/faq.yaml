@@ -1,0 +1,51 @@
+# Frequently asked questions, shown in this order.
+#   q: the question    a: the answer (Markdown; empty line = new paragraph)
+# Camp facts come from data/camp.yaml, e.g. {{< camp deadline >}} — never type dates here.
+
+- q: Who can apply to attend Math Camp Austria?
+  a: The camp is for high-school students aged 14+ on the first day of the maths camp.
+
+- q: Am I automatically registered if I apply for the camp?
+  a: No. We will review applications and notify you if you've been accepted to the camp. In that case, you will receive an official invitation and an invoice for the participation fee. Once we receive your payment, you are officially registered for the camp.
+
+- q: When will I know that I've been accepted for the math camp?
+  a: The application deadline is **{{< camp deadline >}} (Round 1)**. All applications received by {{< camp deadline "2 January" >}} will be reviewed by early January, and decisions will be communicated shortly afterwards. Depending on the available capacity, additional application rounds (Round 2 and/or Round 3) may open in January and/or February {{< camp year >}}.
+
+- q: What is included in the participation fee?
+  a: The fee includes accommodation, full board and program costs. However, travel costs to and from Raach are **not** included.
+
+- q: How much is the participation fee, and when is it due?
+  a: The participation fee for the 5-day camp in {{< camp year >}} is {{< camp fee >}}. It is due to be paid two weeks after you've received the invitation for the camp.
+
+- q: I would like to take part in the camp but the participation fee is too high for me. Can anything be done about it?
+  a: We aim to offer a number of stipends to motivated students who would otherwise be unable to attend. Each stipend covers up to 50% of the participation fee. If you believe you qualify, please let us know in the application form. Stipends are awarded on a case-by-case basis, and the organizers reserve the right to request supporting documentation regarding your financial situation.
+
+- q: Is transportation to Raach before and after the camp organized for the students?
+  a: No, the camp starts and ends at {{< camp venue >}} and it is up to the students and parents to organize the travel. However, we are happy to connect students who travel from the same location so that they can arrange their travel together.
+
+- q: How can I get to Raach by public transport?
+  a: A typical way to get to Raach is to take a train to Gloggnitz and after that it's a 14-min ride by bus to Raach. A good website to search for and book specific public transport connections is [ÖBB](https://www.oebb.at/en/).
+
+- q: What time does the program start and end?
+  a: |
+    On the arrival day ({{< camp start "Monday, January 2" >}}) we start with lunch at 12:00.
+
+    On the departure day ({{< camp end "Monday, January 2" >}}) we expect to end soon after lunch (to be confirmed).
+
+- q: Can I attend only part of the camp?
+  a: We expect all participants to attend the full duration of the camp to ensure the best experience for everyone.
+
+- q: What is the cancellation policy?
+  a: If you cancel more than 1 month in advance of the camp, we will refund 50% of the participation fee. If you cannot attend due to sickness, we will offer a refund, provided that we find a suitable replacement. In general we do not offer full refunds once the participation fee has been paid as we have to advance the accommodation and catering costs.
+
+- q: Is the language of instruction German or English?
+  a: The primary language during the camp will be English. However, German-speaking instructors will be on site to ensure that nobody is left behind. Some activities may also include a German translation alongside English text.
+
+- q: Can I apply/attend if I'm not Austrian?
+  a: |
+    Students of any nationality can apply (and attend if accepted). The camp is not limited to Austrian students.
+
+    However, please note that the camp is run according to Austrian regulations and these may differ from your home country.
+
+- q: I've missed the application deadline. Can I still apply?
+  a: Depending on the available capacity, additional application rounds (Round 2 and/or Round 3) may open after the first round of applications has closed. We may also offer a waitlist for spots that open up on short notice due to cancellation.

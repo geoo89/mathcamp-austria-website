@@ -1,0 +1,8 @@
+{{- /* Contact box. Params: title, background. Text optional; email from data/camp.yaml. */ -}}
+{{ partial "blocks/_open.html" (dict "block" .block "tpl" "contact") }}
+  <div class="container container--narrow text-center">
+    {{ partial "section-head.html" (dict "title" .block.Title "divider" false) }}
+    <div class="prose">{{ .content }}</div>
+    <p class="contact-email">{{ partial "camp-value.html" (dict "key" "email") }}</p>
+  </div>
+</section>

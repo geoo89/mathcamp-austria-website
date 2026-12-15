@@ -1,0 +1,41 @@
+{{- /* Photo grid with thumbnails + click-to-enlarge.
+   Params: title, background, columns (default 3), limit,
+     from:   [ /archive/2024, ... ]   -> all photos of those pages (photos/ folder), by file name
+     images: [ /archive/2024/photos/IMG_0386.jpg, ... ]  -> exactly these, in this order
+   With neither, shows the photos of the page itself (e.g. an archive page). */ -}}
+{{- $p := .block.Params -}}
+{{- $imgs := slice -}}
+{{- range $p.from -}}
+  {{- with site.GetPage . }}{{ $imgs = $imgs | append (.Resources.Match "photos/*") }}{{ else }}{{ errorf "gallery: page %q not found" . }}{{ end -}}
+{{- end -}}
+{{- range $p.images -}}
+  {{- $parts := split (strings.TrimPrefix "/" .) "/" -}}
+  {{- $found := false -}}
+  {{- range seq (sub (len $parts) 1) -}}
+    {{- $n := sub (len $parts) . -}}
+    {{- if not $found -}}
+      {{- with site.GetPage (delimit (first $n $parts) "/") -}}
+        {{- with .Resources.Get (delimit (after $n $parts) "/") }}{{ $imgs = $imgs | append . }}{{ $found = true }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $found }}{{ errorf "gallery: image %q not found" . }}{{ end -}}
+{{- end -}}
+{{- if and (not $p.from) (not $p.images) }}{{ $imgs = .page.Resources.Match "photos/*" }}{{ end -}}
+{{- with $p.limit }}{{ $imgs = first . $imgs }}{{ end -}}
+{{- if $imgs }}{{/* no photos yet -> no section */}}
+{{ partial "blocks/_open.html" (dict "block" .block "tpl" "gallery") }}
+  <div class="container container--gallery">
+    {{- partial "section-head.html" (dict "title" .block.Title "divider" false) }}
+    {{- with .content }}<div class="prose">{{ . }}</div><hr class="divider divider--full">{{ end }}
+    <div class="gallery" style="{{ printf "--cols: %v" ($p.columns | default 3) | safeCSS }}">
+      {{- range $imgs }}
+      {{- $big := .Resize "1600x webp" }}
+      <a class="gallery__item" href="{{ $big.RelPermalink }}" data-lightbox>
+        {{ partial "img.html" (dict "res" . "widths" (slice 300 600) "sizes" "(max-width: 767px) 50vw, 270px" "alt" (.Title | default "")) }}
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end -}}

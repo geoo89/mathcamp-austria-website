@@ -1,0 +1,9 @@
+{{- /* Click-to-load YouTube video. Params: youtube (URL/ID; default: video in data/camp.yaml),
+   poster (optional image under assets/, e.g. images/home/video-poster.jpg — sharper than YouTube's) */ -}}
+{{ partial "blocks/_open.html" (dict "block" .block "tpl" "video") }}
+  <div class="container container--video">
+    {{- partial "section-head.html" (dict "title" .block.Title "divider" .block.Params.divider) }}
+    {{ partial "youtube.html" (dict "url" (.block.Params.youtube | default hugo.Data.camp.video) "poster" .block.Params.poster) }}
+    {{- with .content }}<div class="prose">{{ . }}</div>{{ end }}
+  </div>
+</section>

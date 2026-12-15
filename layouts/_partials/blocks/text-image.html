@@ -1,0 +1,19 @@
+{{- /* Text next to an image (or a map). Params: title, image (path under assets/ or in the
+   page bundle), image_side (left|right), map (true = venue map from data/camp.yaml), background */ -}}
+{{- $p := .block.Params -}}
+{{ partial "blocks/_open.html" (dict "block" .block "tpl" "text-image") }}
+  <div class="split split--{{ $p.image_side | default "left" }}{{ if $p.map }} split--map{{ end }}">
+    <div class="split__media">
+      {{- if $p.map }}
+        {{ partial "map.html" (hugo.Data.camp.map_query | default hugo.Data.camp.venue) }}
+      {{- else if $p.image }}
+        {{- $res := $.block.Resources.Get $p.image | default (resources.Get $p.image) }}
+        {{ partial "img.html" (dict "res" $res "widths" (slice 600 1000 1400 2000) "sizes" "(max-width: 767px) 100vw, 50vw" "alt" ($p.image_alt | default "")) }}
+      {{- end }}
+    </div>
+    <div class="split__text">
+      {{ partial "section-head.html" (dict "title" .block.Title "divider" $p.divider) }}
+      <div class="prose">{{ .content }}</div>
+    </div>
+  </div>
+</section>
